@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coming Soon</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f5f8fa 0%, #dfe8ed 100%);
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: #575d64;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .title {
+      font-size: 64px;
+      font-weight: bold;
+      letter-spacing: 4px;
+      color: #1a4d8f;
+      margin-bottom: 24px;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      line-height: 34px;
+      color: #8a9098;
+      margin-bottom: 40px;
+    }
+
+    .back {
+      display: inline-block;
+      padding: 12px 36px;
+      font-size: 16px;
+      color: #ffffff;
+      background-color: #575d64;
+      border-radius: 24px;
+      text-decoration: none;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .back:hover {
+      background-color: #1a4d8f;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="title">Coming Soon</div>
+  <div class="subtitle">该论文页面正在建设中，敬请期待</div>
+  <a class="back" href="javascript:void(0)" onclick="goBack(); return false;">返回上一页</a>
+
+  <script>
+    function goBack() {
+      // 该页面由研究方向页以 target="_blank" 在新标签页打开，
+      // 新标签页自身没有历史记录，直接调用 history.back() 不会产生任何效果。
+      // 因此优先关闭当前标签页：关闭成功后页面销毁，下面的兜底代码不会执行。
+      window.close();
+
+      setTimeout(function () {
+        if (window.closed) {
+          return;
+        }
+        // 浏览器拒绝脚本关闭标签页时，退回到来源页面（即研究方向页）
+        if (document.referrer) {
+          window.location.href = document.referrer;
+        } else if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = "../";
+        }
+      }, 300);
+    }
+  </script>
+</body>
+</html>
